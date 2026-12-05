@@ -1,0 +1,4 @@
+project_id = "meridian-express"
+
+[functions.notify-shipment-status]
+verify_jwt = true

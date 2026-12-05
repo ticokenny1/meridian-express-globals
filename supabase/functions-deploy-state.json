@@ -1,0 +1,9 @@
+{
+  "projectId": "73305206",
+  "functions": {
+    "notify-shipment-status": {
+      "hasChanged": false,
+      "hash": "9c14dbd9d12dfeca45908de375e44883c8813ca183a314ed045dc1b79b724efc"
+    }
+  }
+}
