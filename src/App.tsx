@@ -412,7 +412,6 @@ return (
 <div><span>📞 </span><span>{PHONE}</span></div>
 <div><span>📍 </span><span>{ADDRESS}</span></div>
 </div>
-</div>
 <div><b style={{ color: '#fff' }}>SHIPPING</b><p>Create a Shipment<br />Shipping Rates<br />Transit Times<br />Schedule a Pickup<br />International Shipping<br />Freight Shipping</p></div>
 <div><b style={{ color: '#fff' }}>TRACKING</b><p>Track a Package<br />Track by Reference<br />Advanced Tracking<br />Proof of Delivery<br />Notifications</p></div>
 <div><b style={{ color: '#fff' }}>BUSINESS</b><p>Enterprise Accounts<br />Integration and API<br />Warehouse and Fulfilment<br />Returns Management<br />Customs Brokerage</p></div>
