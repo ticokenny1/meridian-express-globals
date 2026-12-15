@@ -374,7 +374,6 @@ return (
 </div>
 </div>
 </div>
-</div>
 <div style={{ border: BORDER, borderRadius: 20, padding: 22 }}>
 <h3 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>Send us a message</h3>
 <p style={{ color: MUTED }}>Fill in the form and a specialist will get back to you.</p>
@@ -411,6 +410,7 @@ return (
 <div><span>✉️ </span><span>{EMAIL}</span></div>
 <div><span>📞 </span><span>{PHONE}</span></div>
 <div><span>📍 </span><span>{ADDRESS}</span></div>
+</div>
 </div>
 <div><b style={{ color: '#fff' }}>SHIPPING</b><p>Create a Shipment<br />Shipping Rates<br />Transit Times<br />Schedule a Pickup<br />International Shipping<br />Freight Shipping</p></div>
 <div><b style={{ color: '#fff' }}>TRACKING</b><p>Track a Package<br />Track by Reference<br />Advanced Tracking<br />Proof of Delivery<br />Notifications</p></div>
