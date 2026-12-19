@@ -174,11 +174,9 @@ export default function App() {
           <div style={{ display: 'flex', gap: 24, marginTop: 24, flexWrap: 'wrap' }}><div><b style={{ fontSize: 20 }}>220+</b><div style={{ color: MUTED, fontSize: 13 }}>Countries</div></div><div><b style={{ fontSize: 20 }}>98.7%</b><div style={{ color: MUTED, fontSize: 13 }}>On-time</div></div><div><b style={{ fontSize: 20 }}>4.9 ★</b><div style={{ color: MUTED, fontSize: 13 }}>12,400 reviews</div></div><div><b style={{ fontSize: 20 }}>24/7</b><div style={{ color: MUTED, fontSize: 13 }}>Support</div></div></div>
         </div>
         <div style={{ background: '#fff', border: '1px solid #DCE3EC', borderRadius: 24, padding: 22, boxShadow: '0 20px 40px rgba(10,22,51,0.08)' }}>
-          <div style={{ fontWeight: 800, fontSize: 20 }}>Get an instant rate
+          <div style={{ fontWeight: 800, fontSize: 20 }}>Get an instant rate</div>
 </div>
 </div>
 </div>
 );
 }
-
-export default App;
