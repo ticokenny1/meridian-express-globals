@@ -175,3 +175,10 @@ export default function App() {
         </div>
         <div style={{ background: '#fff', border: '1px solid #DCE3EC', borderRadius: 24, padding: 22, boxShadow: '0 20px 40px rgba(10,22,51,0.08)' }}>
           <div style={{ fontWeight: 800, fontSize: 20 }}>Get an instant rate
+</div>
+</div>
+</div>
+);
+}
+
+export default App;
