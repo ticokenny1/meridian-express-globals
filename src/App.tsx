@@ -77,7 +77,7 @@ export default function App() {
     const found = shipments.find(s => s.id.toUpperCase() === q || s.id.replace(/\s/g, '') === q.replace(/\s/g, ''));
     if (found) { setTrackResult(found); setTrackError(''); } else { setTrackResult(null); setTrackError('No shipment found for ' + q + '. Try a sample below.'); }
   };
-  const doQuote = () => { const base = quote.service === 'Meridian Sprint' ? 18 : quote.service === 'Meridian Priority' ? 42 : 28; const p = base + parseFloat(quote.weight || '0') * 6.5; setQuotePrice(Math.round(p * 100) / 100); };
+  const doQuote = () => { const w = parseFloat(quote.weight) || 1; let base = 35 + (w * 6); if (quote.service === 'Meridian Sprint') base = base * 1.4; if (quote.service === 'Meridian Priority') base = base * 1.8; setQuotePrice(Math.round(base)); };
   const doCreate = () => {
     const id = 'MRX ' + Math.floor(1000 + Math.random() * 9000) + ' ' + Math.floor(1000 + Math.random() * 9000) + ' ' + Math.floor(1000 + Math.random() * 9000);
     const s: Shipment = { id, from: create.from || 'Milwaukee, WI', to: create.to || 'Toronto, Canada', status: 'Label created', eta: 'Pickup scheduled', service: 'Meridian Express', weight: '2.0 kg', history: [{ t: 'Just now', d: 'Label created', loc: create.from || 'Milwaukee, WI' }] };
