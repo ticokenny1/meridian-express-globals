@@ -174,9 +174,55 @@ export default function App() {
           <div style={{ display: 'flex', gap: 24, marginTop: 24, flexWrap: 'wrap' }}><div><b style={{ fontSize: 20 }}>220+</b><div style={{ color: MUTED, fontSize: 13 }}>Countries</div></div><div><b style={{ fontSize: 20 }}>98.7%</b><div style={{ color: MUTED, fontSize: 13 }}>On-time</div></div><div><b style={{ fontSize: 20 }}>4.9 ★</b><div style={{ color: MUTED, fontSize: 13 }}>12,400 reviews</div></div><div><b style={{ fontSize: 20 }}>24/7</b><div style={{ color: MUTED, fontSize: 13 }}>Support</div></div></div>
         </div>
         <div style={{ background: '#fff', border: '1px solid #DCE3EC', borderRadius: 24, padding: 22, boxShadow: '0 20px 40px rgba(10,22,51,0.08)' }}>
-          <div style={{ fontWeight: 800, fontSize: 20 }}>Get an instant rate</div>
+          <div style={{ fontWeight: 800, fontSize: 20 }}>Get an instant rate
+</div>
+<div style={{ display: 'grid', gap: 10, marginTop: 14 }}>
+<input value={quote.from} onChange={e => setQuote({ ...quote, from: e.target.value })} placeholder="From" style={{ padding: 12, borderRadius: 10, border: '1px solid #CBD5E1' }} />
+<input value={quote.to} onChange={e => setQuote({ ...quote, to: e.target.value })} placeholder="To" style={{ padding: 12, borderRadius: 10, border: '1px solid #CBD5E1' }} />
+<input value={quote.weight} onChange={e => setQuote({ ...quote, weight: e.target.value })} placeholder="Weight kg" style={{ padding: 12, borderRadius: 10, border: '1px solid #CBD5E1' }} />
+<select value={quote.service} onChange={e => setQuote({ ...quote, service: e.target.value })} style={{ padding: 12, borderRadius: 10, border: '1px solid #CBD5E1' }}><option>Meridian Sprint</option><option>Meridian Express</option><option>Meridian Priority</option></select>
+<button onClick={doQuote} style={{ padding: 13, borderRadius: 999, background: NAVY, color: '#fff', border: 'none', fontWeight: 800 }}>Calculate rate →</button>
+{quotePrice !== null && <div style={{ background: LIGHT, padding: 14, borderRadius: 12, fontWeight: 800, textAlign: 'center' }}>Estimated: ${quotePrice} • {quote.service}</div>}
 </div>
 </div>
+</section>
+
+<section id="track" style={{ maxWidth: 1180, margin: '20px auto', padding: '0 20px' }}>
+<div style={{ background: NAVY, borderRadius: 24, padding: 26, color: '#fff' }}>
+<div style={{ fontWeight: 800, fontSize: 22 }}>Track your package</div>
+<div style={{ display: 'flex', gap: 10, marginTop: 14, flexWrap: 'wrap' }}>
+<input value={trackId} onChange={e => setTrackId(e.target.value)} placeholder="Enter tracking ID e.g. MRX 4827..." style={{ flex: 1, minWidth: 220, padding: 13, borderRadius: 999, border: 'none' }} />
+<button onClick={() => doTrack()} style={{ padding: '13px 24px', borderRadius: 999, background: ORANGE, color: '#fff', border: 'none', fontWeight: 800 }}>Track →</button>
+</div>
+{trackError && <p style={{ color: '#FCA5A5' }}>{trackError}</p>}
+{trackResult && <div style={{ background: '#fff', color: NAVY, borderRadius: 16, padding: 18, marginTop: 16 }}><b>{trackResult.id}</b><div>{trackResult.from} → {trackResult.to} • {trackResult.status} • ETA: {trackResult.eta}</div>{trackResult.history.map((h, i) => <div key={i} style={{ padding: '8px 0', borderTop: '1px solid #EEF2F7' }}>{h.t} — {h.d} • {h.loc}</div>)}</div>}
+<p style={{ color: '#CBD5E1', fontSize: 13, marginTop: 12 }}>Try: MRX 4827 9913 5567 or MRX 1193 0045 7821</p>
+</div>
+</section>
+
+<section style={{ maxWidth: 1180, margin: '20px auto', padding: '0 20px' }}>
+<h2 style={{ fontSize: 30, fontWeight: 900 }}>Our Services</h2>
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 14, marginTop: 14 }}>
+{services.map(s => <div key={s.t} style={{ border: '1px solid #DCE3EC', borderRadius: 20, padding: 20 }}><div style={{ fontSize: 28 }}>{s.icon}</div><div style={{ fontWeight: 900, fontSize: 19, marginTop: 8 }}>{s.t}</div><div style={{ color: ORANGE, fontWeight: 700, fontSize: 13 }}>{s.s}</div><p style={{ color: MUTED }}>{s.d}</p><div style={{ fontWeight: 700, fontSize: 13 }}>Delivery: {s.del} • Max: {s.max}</div></div>)}
+</div>
+</section>
+
+<section id="ship" style={{ maxWidth: 1180, margin: '20px auto', padding: '0 20px' }}>
+<div style={{ background: LIGHT, borderRadius: 24, padding: 24 }}>
+<h2 style={{ fontSize: 28, fontWeight: 900 }}>Create a shipment</h2>
+<div style={{ display: 'grid', gap: 10, marginTop: 12 }}>
+<input placeholder="Your name" value={create.name} onChange={e => setCreate({ ...create, name: e.target.value })} style={{ padding: 12, borderRadius: 10, border: '1px solid #CBD5E1' }} />
+<input placeholder="From" value={create.from} onChange={e => setCreate({ ...create, from: e.target.value })} style={{ padding: 12, borderRadius: 10, border: '1px solid #CBD5E1' }} />
+<input placeholder="To" value={create.to} onChange={e => setCreate({ ...create, to: e.target.value })} style={{ padding: 12, borderRadius: 10, border: '1px solid #CBD5E1' }} />
+<button onClick={doCreate} style={{ padding: 14, borderRadius: 999, background: ORANGE, color: '#fff', border: 'none', fontWeight: 800 }}>Create shipment →</button>
+{createdId && <div style={{ fontWeight: 800 }}>Your tracking ID: {createdId}</div>}
+</div>
+</div>
+</section>
+
+<footer style={{ background: NAVY, color: '#CBD5E1', marginTop: 30, padding: '30px 20px' }}>
+<div style={{ maxWidth: 1180, margin: '0 auto' }}><Logo light={true} /><div style={{ marginTop: 18 }}><ContactRow /></div><p style={{ marginTop: 16, fontSize: 13 }}>© Meridian Express Globals • Move what matters, across the world.</p></div>
+</footer>
 </div>
 );
 }
